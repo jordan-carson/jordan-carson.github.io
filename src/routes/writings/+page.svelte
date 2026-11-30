@@ -59,10 +59,10 @@
       part: 'III',
       title: 'Harnesses: How Agents Run Forever',
       publication: 'Medium · Towards AI',
-      date: '',
-      readTime: '',
+      date: 'September 2026',
+      readTime: '~18 min',
       url: 'https://pub.towardsai.net/harnesses-part-three-how-agents-run-forever-3c9a3f95bca6',
-      summary: 'What it takes to keep a coding agent coherent across sessions that outlast a single context window, and the tooling built to get there.',
+      summary: 'What happens when an agent outlives its context window — and how it decides what history survives. Staged like a climb: fold what won\'t be needed, carry only the essentials, and keep the cached prefix warm.',
       tags: ['Agent Harnesses', 'Long-Running Agents', 'Memory Engineering'],
     },
     {
@@ -82,22 +82,22 @@
     {
       part: 'I',
       title: 'Sandboxes: Do You Know What Your Agents Are Doing Right Now?',
-      publication: 'AI Advances',
-      date: '',
+      publication: 'Medium · AI Advances',
+      date: 'October 2026',
       readTime: '',
       url: 'https://aiadvances.org/sandboxes-part-1-do-you-know-what-your-agents-are-doing-right-now-733559d6d019',
-      summary: 'The series preamble: a walk through the 2026 agent incidents and the question they all raise — when autonomous agents are running across an enterprise, do you actually know what they are doing right now?',
+      summary: 'The series preamble. The 2026 agent incidents, what we actually know about them, and the boundaries around agents running across an enterprise.',
       tags: ['Sandboxes', 'Agent Security', 'Observability', '2026 Incidents'],
     },
     {
       part: 'II',
       title: 'Sandboxes: Your Agent Shouldn\'t Hold the Keys',
-      publication: 'AI Advances',
-      date: '',
+      publication: 'Medium · AI Advances',
+      date: 'November 2026',
       readTime: '',
       url: 'https://aiadvances.org/sandboxes-part-2-your-agent-shouldnt-hold-the-keys-5a3bab84e310',
-      summary: 'Why the credentials an agent can reach are the blast radius when something goes wrong, and why the harness should never hold the keys directly.',
-      tags: ['Sandboxes', 'Agent Security', 'Credentials', 'Zero Trust'],
+      summary: 'Separate untrusted code from authority, and from the evidence you rely on. Why an agent shouldn\'t hold the keys itself.',
+      tags: ['Sandboxes', 'Agent Security', 'Credentials', 'Evidence'],
     },
   ];
 
@@ -241,7 +241,7 @@
       <div class="section-label mono">Series</div>
       <div class="series-block">
         <div class="series-header">
-          <div class="series-eyebrow mono">Ongoing Series · AI Advances</div>
+          <div class="series-eyebrow mono">Ongoing Series · Medium</div>
           <h2 class="series-title serif">Sandboxes Series</h2>
           <p class="series-desc">How to run and manage autonomous agents at scale, in the enterprise. The series opens with the 2026 incidents as a preamble before getting into the architecture.</p>
         </div>
