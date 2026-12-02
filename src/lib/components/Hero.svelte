@@ -10,14 +10,14 @@
   </div>
 
   <div class="hero-content">
-    <div class="hero-tag mono">Platform AI Architect · Lead AI Engineer · Dude With Laptop</div>
+    <div class="hero-tag mono">Platform AI Architect · Lead AI Engineer</div>
 
     <h1 class="hero-name serif">
       Jordan<br />Carson
     </h1>
 
     <p class="hero-sub">
-      Platform AI Architect, Lead AI Engineer, and Dude With Laptop with <span class="highlight">13+ years</span>
+      Platform AI Architect and Lead AI Engineer with <span class="highlight">13+ years</span>
       delivering production AI systems at scale. Built
       <a href="{base}/projects/devgpt" class="cyan-link">DevGPT</a>, a coding agent harness serving
       <span class="highlight">7,500+ engineers</span> at J.P. Morgan Chase, architected as a clean

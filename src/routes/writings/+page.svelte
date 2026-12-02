@@ -57,14 +57,13 @@
     },
     {
       part: 'III',
-      title: 'Harnesses: Long-Running Sessions and the Tools That Get Us There',
-      publication: 'Medium',
-      date: 'Coming Soon',
-      readTime: '',
-      url: '',
-      summary: 'What it takes to keep a coding agent coherent across sessions that outlast a single context window, and the tooling built to get there.',
+      title: 'Harnesses: How Agents Run Forever',
+      publication: 'Medium · Towards AI',
+      date: 'September 2026',
+      readTime: '~18 min',
+      url: 'https://pub.towardsai.net/harnesses-part-three-how-agents-run-forever-3c9a3f95bca6',
+      summary: 'What happens when an agent outlives its context window — and how it decides what history survives. Staged like a climb: fold what won\'t be needed, carry only the essentials, and keep the cached prefix warm.',
       tags: ['Agent Harnesses', 'Long-Running Agents', 'Memory Engineering'],
-      comingSoon: true,
     },
     {
       part: 'IV',
@@ -76,6 +75,29 @@
       summary: 'Why coding agent harnesses need to treat every execution environment as untrusted by default, and how zero-trust sandboxing principles shape agentic sandboxes.',
       tags: ['Agent Harnesses', 'Sandboxing', 'Zero Trust', 'Security'],
       comingSoon: true,
+    },
+  ];
+
+  const sandboxesSeries = [
+    {
+      part: 'I',
+      title: 'Sandboxes: Do You Know What Your Agents Are Doing Right Now?',
+      publication: 'Medium · AI Advances',
+      date: 'October 2026',
+      readTime: '~19 min',
+      url: 'https://aiadvances.org/sandboxes-part-1-do-you-know-what-your-agents-are-doing-right-now-733559d6d019',
+      summary: 'The series preamble. The 2026 agent incidents, what we actually know about them, and the boundaries around agents running across an enterprise.',
+      tags: ['Sandboxes', 'Agent Security', 'Observability', '2026 Incidents'],
+    },
+    {
+      part: 'II',
+      title: 'Sandboxes: Your Agent Shouldn\'t Hold the Keys',
+      publication: 'Medium · AI Advances',
+      date: 'November 2026',
+      readTime: '~16 min',
+      url: 'https://aiadvances.org/sandboxes-part-2-your-agent-shouldnt-hold-the-keys-5a3bab84e310',
+      summary: 'Separate untrusted code from authority, and from the evidence you rely on. Why an agent shouldn\'t hold the keys itself.',
+      tags: ['Sandboxes', 'Agent Security', 'Credentials', 'Evidence'],
     },
   ];
 
@@ -105,6 +127,44 @@
 <svelte:head>
   <title>Blog — Jordan Carson</title>
 </svelte:head>
+
+{#snippet seriesCard(w, i)}
+  <svelte:element
+    this={w.comingSoon ? 'div' : 'a'}
+    href={w.comingSoon ? undefined : w.url}
+    target={w.comingSoon ? undefined : '_blank'}
+    rel={w.comingSoon ? undefined : 'noopener'}
+    class="writing-card {w.comingSoon ? 'is-pending' : ''}"
+    style="animation-delay: {i * 100}ms"
+  >
+    <div class="writing-meta mono">
+      <span class="series-part">Part {w.part}</span>
+      <span class="sep">·</span>
+      <span class="writing-pub">{w.publication}</span>
+      {#if w.date}
+        <span class="sep">·</span>
+        <span>{w.date}</span>
+      {/if}
+      {#if w.readTime}
+        <span class="sep">·</span>
+        <span>{w.readTime}</span>
+      {/if}
+    </div>
+    <h2 class="writing-title serif">{w.title}</h2>
+    <p class="writing-summary">{w.summary}</p>
+    <div class="writing-tags">
+      {#each w.tags as tag}
+        <span class="tag mono">{tag}</span>
+      {/each}
+      {#if w.comingSoon}
+        <span class="tag mono pending-tag">Coming Soon</span>
+      {/if}
+    </div>
+    {#if !w.comingSoon}
+      <div class="writing-arrow">↗</div>
+    {/if}
+  </svelte:element>
+{/snippet}
 
 <div class="page">
   <div class="page-inner">
@@ -170,39 +230,24 @@
         </div>
         <div class="writings-list">
           {#each harnessesSeries as w, i}
-            <svelte:element
-              this={w.comingSoon ? 'div' : 'a'}
-              href={w.comingSoon ? undefined : w.url}
-              target={w.comingSoon ? undefined : '_blank'}
-              rel={w.comingSoon ? undefined : 'noopener'}
-              class="writing-card {w.comingSoon ? 'is-pending' : ''}"
-              style="animation-delay: {i * 100}ms"
-            >
-              <div class="writing-meta mono">
-                <span class="series-part">Part {w.part}</span>
-                <span class="sep">·</span>
-                <span class="writing-pub">{w.publication}</span>
-                <span class="sep">·</span>
-                <span>{w.date}</span>
-                {#if w.readTime}
-                  <span class="sep">·</span>
-                  <span>{w.readTime}</span>
-                {/if}
-              </div>
-              <h2 class="writing-title serif">{w.title}</h2>
-              <p class="writing-summary">{w.summary}</p>
-              <div class="writing-tags">
-                {#each w.tags as tag}
-                  <span class="tag mono">{tag}</span>
-                {/each}
-                {#if w.comingSoon}
-                  <span class="tag mono pending-tag">Coming Soon</span>
-                {/if}
-              </div>
-              {#if !w.comingSoon}
-                <div class="writing-arrow">↗</div>
-              {/if}
-            </svelte:element>
+            {@render seriesCard(w, i)}
+          {/each}
+        </div>
+      </div>
+    </section>
+
+    <!-- Sandboxes Series -->
+    <section class="section">
+      <div class="section-label mono">Series</div>
+      <div class="series-block">
+        <div class="series-header">
+          <div class="series-eyebrow mono">Ongoing Series · Medium</div>
+          <h2 class="series-title serif">Sandboxes Series</h2>
+          <p class="series-desc">How to run and manage autonomous agents at scale, in the enterprise. The series opens with the 2026 incidents as a preamble before getting into the architecture.</p>
+        </div>
+        <div class="writings-list">
+          {#each sandboxesSeries as w, i}
+            {@render seriesCard(w, i)}
           {/each}
         </div>
       </div>
